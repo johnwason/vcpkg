@@ -1,0 +1,26 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 6f5c9ab..aae5254 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -55,7 +55,7 @@ configure_package_config_file(
+   "${PROJECT_SOURCE_DIR}/cmake/drekar-launch-process-cpp-config.cmake.in"
+   "${PROJECT_BINARY_DIR}/drekar-launch-process-cpp-config.cmake"
+   INSTALL_DESTINATION "${CONFIG_EXPORT_DIR}"
+-  PATH_VARS CMAKE_INSTALL_INCLUDEDIR CMAKE_INSTALL_LIBDIR CONFIG_EXPORT_DIR BUILD_SHARED_LIBS)
++  PATH_VARS CMAKE_INSTALL_INCLUDEDIR CMAKE_INSTALL_LIBDIR CONFIG_EXPORT_DIR)
+ unset(EXPORT_TARGETS)
+ 
+ write_basic_package_version_file(
+diff --git a/cmake/drekar-launch-process-cpp-config.cmake.in b/cmake/drekar-launch-process-cpp-config.cmake.in
+index a89b037..f9f72d2 100644
+--- a/cmake/drekar-launch-process-cpp-config.cmake.in
++++ b/cmake/drekar-launch-process-cpp-config.cmake.in
+@@ -11,7 +11,7 @@ set_and_check(DREKAR_LAUNCH_PROCESS_CPP_INCLUDE_DIR "@PACKAGE_CMAKE_INSTALL_INCL
+ set_and_check(DREKAR_LAUNCH_PROCESS_CPP_LIBRARY_DIR "@PACKAGE_CMAKE_INSTALL_LIBDIR@")
+ 
+ # Are we building shared libraries?
+-set(DREKAR_LAUNCH_PROCESS_CPP_SHARED_LIBS_BUILT "@PACKAGE_BUILD_SHARED_LIBS@")
++set(DREKAR_LAUNCH_PROCESS_CPP_SHARED_LIBS_BUILT "@BUILD_SHARED_LIBS@")
+ 
+ include(CMakeFindDependencyMacro)
+ find_dependency(Threads)
